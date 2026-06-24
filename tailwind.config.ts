@@ -13,6 +13,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        brand: {
+          DEFAULT: '#7c3aed',
+          dark: '#6d28d9',
+          light: '#a78bfa',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
