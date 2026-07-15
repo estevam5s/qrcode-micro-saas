@@ -1,0 +1,8 @@
+[
+  {
+    "type": "supabase",
+    "severity": "info",
+    "name": "Resumo Supabase",
+    "note": "1 tabelas candidatas acessíveis, 0 com LEITURA anônima de dados"
+  }
+]

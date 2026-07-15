@@ -1,4 +1,6 @@
 import "@/styles/globals.css"
+import ChatWidgetMount from "@/components/ChatWidgetMount";
+import { ScrollFX } from "@/components/scroll-fx";
 import { Inter } from "next/font/google"
 import type React from "react"
 import { AuthProvider } from "@/contexts/auth-context"
@@ -19,9 +21,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={inter.className}>
+      <body className={inter.className}><ScrollFX />
         <AuthProvider>{children}</AuthProvider>
-      </body>
+      <ChatWidgetMount appName="QR Studio" accent="#8b5cf6" /></body>
     </html>
   )
 }
