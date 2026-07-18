@@ -8,6 +8,8 @@ import { HomePricing } from "@/components/home-pricing"
 import { NavAuth } from "@/components/nav-auth"
 import { MobileMenu } from "@/components/mobile-menu"
 import { SiteFooter } from "@/components/site-footer"
+import { GradientBars } from "@/components/gradient-bars"
+import { FeedbackWidget } from "@/components/feedback-widget"
 
 const FEATURES = [
   { icon: RefreshCw, title: "QR Codes dinâmicos", desc: "Mude o destino do QR a qualquer momento — sem reimprimir o material já distribuído." },
@@ -43,32 +45,31 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative px-6 pt-20 pb-24 overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-brand/15 blur-[120px]" />
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs text-brand-light">
-              <QrCode className="size-3.5" /> QR Codes dinâmicos com analytics
-            </span>
-            <h1 className="mt-6 text-4xl sm:text-5xl font-bold tracking-tight text-white">
-              Crie QR Codes que você <span className="text-brand-light">edita quando quiser</span>.
-            </h1>
-            <p className="mt-5 text-lg text-slate-400 max-w-xl">
-              Gere, personalize e rastreie QR Codes dinâmicos. Mude o link de destino sem reimprimir e acompanhe cada scan em tempo real.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Link href="/login?mode=signup" className="px-6 py-3 rounded-lg bg-brand hover:bg-brand-dark text-white font-medium flex items-center justify-center gap-2">Começar grátis <ArrowRight className="size-4" /></Link>
-              <a href="#demo" className="px-6 py-3 rounded-lg border border-white/10 hover:bg-white/5 text-white font-medium text-center">Testar agora</a>
-            </div>
-            <p className="mt-4 text-xs text-slate-600">7 dias grátis no nível Pro · Sem cartão · Cancele quando quiser</p>
-          </div>
-          <div id="demo" className="rounded-3xl border border-white/8 bg-white/[0.02] p-8">
-            <p className="text-sm text-slate-400 mb-4 flex items-center gap-2"><Smartphone className="size-4 text-brand-light" /> Experimente: digite uma URL</p>
+      <section className="relative flex flex-col items-center overflow-hidden px-6 pt-20 pb-24">
+        <GradientBars />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0a0a12]/40 via-[#0a0a12]/70 to-[#0a0a12]" />
+        <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-brand-light backdrop-blur-sm">
+            <QrCode className="size-3.5" /> QR Codes dinâmicos com analytics em tempo real
+          </span>
+          <h1 className="mt-8 leading-tight tracking-tight text-white">
+            <span className="block text-[clamp(1.75rem,6vw,3.5rem)] font-semibold">Crie QR Codes que você</span>
+            <span className="block font-serif text-[clamp(1.75rem,6vw,3.5rem)] italic text-brand-light">edita quando quiser.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-slate-300">
+            Gere, personalize e rastreie QR Codes dinâmicos. Mude o destino sem reimprimir e acompanhe cada scan.
+          </p>
+          <div id="demo" className="mx-auto mt-10 w-full max-w-lg rounded-2xl border border-white/10 bg-[#0a0a12]/70 p-6 backdrop-blur-md">
+            <p className="mb-3 flex items-center justify-center gap-2 text-sm text-slate-400"><Smartphone className="size-4 text-brand-light" /> Experimente: digite uma URL</p>
             <input value={demo} onChange={(e) => setDemo(e.target.value)} placeholder="https://seu-site.com"
-              className="w-full mb-6 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 outline-none focus:border-brand/50 text-sm" />
-            <QrPreview value={demo} fg="#0a0a12" title="qriar-demo" />
-            <p className="mt-4 text-center text-xs text-slate-600">Crie uma conta para ter QR <strong className="text-slate-400">dinâmicos</strong> e analytics.</p>
+              className="mb-5 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-brand/50" />
+            <div className="mx-auto w-fit"><QrPreview value={demo} fg="#0a0a12" title="qriar-demo" /></div>
           </div>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/login?mode=signup" className="flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">Começar grátis <ArrowRight className="size-4" /></Link>
+            <a href="#recursos" className="rounded-lg border border-white/15 px-6 py-3 text-center font-medium text-white transition hover:bg-white/5">Ver recursos</a>
+          </div>
+          <p className="mt-4 text-xs text-slate-500">7 dias grátis no nível Pro · Sem cartão · Cancele quando quiser</p>
         </div>
       </section>
 
@@ -104,6 +105,7 @@ export default function Home() {
       </section>
 
       <SiteFooter />
+      <FeedbackWidget />
     </main>
   )
 }

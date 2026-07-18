@@ -1,29 +1,52 @@
 import "@/styles/globals.css"
 import ChatWidgetMount from "@/components/ChatWidgetMount";
 import { ScrollFX } from "@/components/scroll-fx";
+import { CookieConsent } from "@/components/cookie-consent";
 import { Inter } from "next/font/google"
 import type React from "react"
+import type { Metadata } from "next"
 import { AuthProvider } from "@/contexts/auth-context"
+import { createAdminClient } from "@/lib/supabase"
 
 const inter = Inter({ subsets: ["latin"] })
 
-export const metadata = {
-  title: "Qriar — QR Codes dinâmicos com analytics",
-  description:
-    "Crie, personalize e rastreie QR Codes dinâmicos (editáveis) com analytics de scans. QR Code PIX, vCard, Wi-Fi e mais. Comece grátis.",
-  metadataBase: new URL("https://qrcode-micro-saas.vercel.app"),
+const SITE = "https://qrcode-micro-saas.vercel.app"
+const DESC = "Crie, personalize e rastreie QR Codes dinâmicos (editáveis) com analytics de scans. QR Code PIX, vCard, Wi-Fi e mais. Comece grátis."
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: "Qriar — QR Codes dinâmicos com analytics", template: "%s · Qriar" },
+  description: DESC,
+  keywords: ["qr code dinâmico", "gerador de qr code", "qr code pix", "qr code com analytics", "qr code editável", "qr code vcard", "qr code wifi"],
+  manifest: "/manifest.webmanifest",
+  openGraph: { type: "website", locale: "pt_BR", url: SITE, siteName: "Qriar", title: "Qriar — QR Codes dinâmicos com analytics", description: DESC, images: [{ url: `${SITE}/icon.png`, width: 1200, height: 630, alt: "Qriar" }] },
+  twitter: { card: "summary_large_image", title: "Qriar — QR Codes dinâmicos com analytics", description: DESC, images: [`${SITE}/icon.png`] },
+  robots: { index: true, follow: true },
 }
 
-export default function RootLayout({
+async function brandCss(): Promise<string> {
+  try {
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return ""
+    const { data } = await createAdminClient().from("brand_settings").select("*").eq("id", 1).maybeSingle()
+    if (!data) return ""
+    const v: string[] = []
+    const map: Record<string, string> = { logo_site_px: "--logo-site", logo_login_px: "--logo-login", logo_dashboard_px: "--logo-dashboard", logo_admin_px: "--logo-admin", favicon_px: "--favicon-size" }
+    for (const [col, cssvar] of Object.entries(map)) if ((data as any)[col]) v.push(`${cssvar}:${(data as any)[col]}px`)
+    return v.length ? `:root{${v.join(";")}}` : ""
+  } catch { return "" }
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const css = await brandCss()
   return (
     <html lang="pt-BR" className="dark">
+      {css && <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>}
       <body className={inter.className}><ScrollFX />
         <AuthProvider>{children}</AuthProvider>
-      <ChatWidgetMount appName="QR Studio" accent="#8b5cf6" /></body>
+      <ChatWidgetMount appName="Qriar" accent="#7c3aed" /><CookieConsent /></body>
     </html>
   )
 }
