@@ -1,5 +1,4 @@
 import "@/styles/globals.css"
-import ChatWidgetMount from "@/components/ChatWidgetMount";
 import { ScrollFX } from "@/components/scroll-fx";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Inter } from "next/font/google"
@@ -8,6 +7,7 @@ import type { Metadata } from "next"
 import { AuthProvider } from "@/contexts/auth-context"
 import { createAdminClient } from "@/lib/supabase"
 
+import ChatwootLoader from "./ChatwootLoader";
 const inter = Inter({ subsets: ["latin"] })
 
 const SITE = "https://qrcode-micro-saas.vercel.app"
@@ -46,7 +46,8 @@ export default async function RootLayout({
       {css && <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>}
       <body className={inter.className}><ScrollFX />
         <AuthProvider>{children}</AuthProvider>
-      <ChatWidgetMount appName="Qriar" accent="#7c3aed" /><CookieConsent /></body>
+      <CookieConsent />        <ChatwootLoader />
+      </body>
     </html>
   )
 }
